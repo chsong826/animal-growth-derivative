@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Derivative Application in Animal Husbandry</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background:#f4fff4;
+        margin:0;
+        padding:20px;
+        color:#1f2937;
+    }
+
+    .container{
+        max-width:1100px;
+        margin:auto;
+        background:white;
+        padding:25px;
+        border-radius:15px;
+        box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h1{
+        text-align:center;
+        color:#166534;
+    }
+
+    h2{
+        color:#15803d;
+    }
+
+    .formula{
+        background:#ecfdf5;
+        padding:15px;
+        border-left:5px solid #16a34a;
+        margin:15px 0;
+        border-radius:8px;
+        font-size:18px;
+    }
+
+    canvas{
+        margin-top:20px;
+    }
+
+    .info-box{
+        margin-top:20px;
+        padding:15px;
+        background:#f0fdf4;
+        border-radius:10px;
+        border:1px solid #86efac;
+    }
+
+    .highlight{
+        color:#b91c1c;
+        font-weight:bold;
+    }
+
+    ul{
+        line-height:1.8;
+    }
+
+    footer{
+        margin-top:30px;
+        font-size:14px;
+        color:#555;
+    }
+
+    .click-note{
+        text-align:center;
+        margin-top:10px;
+        color:#065f46;
+        font-weight:bold;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Application of Derivatives in Animal Husbandry Technology</h1>
+
+    <h2>Bioscience Scenario: Goat Weight Gain in Malaysia</h2>
+
+    <p>
+        In Malaysian livestock farming, monitoring animal growth is very important for:
+    </p>
+
+    <ul>
+        <li>Optimizing feed efficiency</li>
+        <li>Detecting health problems early</li>
+        <li>Estimating market readiness</li>
+        <li>Improving farm profitability</li>
+    </ul>
+
+    <p>
+        This example models the body weight growth of a Malaysian meat goat over time.
+        The derivative helps farmers determine <strong>how fast the goat is gaining weight each day</strong>.
+    </p>
+
+    <div class="formula">
+        <strong>Weight Function:</strong><br><br>
+
+        f(x) = -0.015x² + 1.8x + 12
+    </div>
+
+    <div class="formula">
+        <strong>Derivative Function:</strong><br><br>
+
+        f'(x) = -0.03x + 1.8
+    </div>
+
+    <p>
+        Where:
+    </p>
+
+    <ul>
+        <li><strong>x</strong> = goat age (days)</li>
+        <li><strong>f(x)</strong> = goat body weight (kg)</li>
+        <li><strong>f'(x)</strong> = daily weight gain rate (kg/day)</li>
+    </ul>
+
+    <div class="click-note">
+        Click anywhere on the graph to calculate the derivative (rate of change).
+    </div>
+
+    <canvas id="growthChart"></canvas>
+
+    <div class="info-box" id="resultBox">
+        <h3>Derivative Analysis</h3>
+        <p>Click on the graph to see the growth rate.</p>
+    </div>
+
+    <footer>
+        <strong>Realistic Data Inspiration:</strong><br>
+        • Jabatan Perkhidmatan Veterinar Malaysia (DVS)<br>
+        • Universiti Putra Malaysia (UPM) Goat Farming Resources<br>
+        • Pertanika Journal studies on goat average daily gain in tropical feeding systems<br><br>
+
+        Example realistic growth range used:
+        approximately 40–80 g/day average gain in tropical goat systems.
+    </footer>
+
+</div>
+
+<script>
+
+const ctx = document.getElementById('growthChart').getContext('2d');
+
+const xValues = [];
+const yValues = [];
+
+for(let x=0; x<=120; x+=5){
+
+    let y = -0.015*(x*x) + (1.8*x) + 12;
+
+    xValues.push(x);
+    yValues.push(y.toFixed(2));
+}
+
+const chart = new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: xValues,
+        datasets: [{
+            label: 'Goat Weight Growth (kg)',
+            data: yValues,
+            borderColor: '#16a34a',
+            backgroundColor: 'rgba(22,163,74,0.2)',
+            fill: true,
+            tension: 0.4,
+            pointRadius: 4,
+            pointHoverRadius: 7
+        }]
+    },
+
+    options: {
+        responsive: true,
+
+        animation: {
+            duration: 2500
+        },
+
+        plugins: {
+            title: {
+                display: true,
+                text: 'Malaysian Goat Weight Growth Curve'
+            }
+        },
+
+        scales: {
+            x: {
+                title: {
+                    display: true,
+                    text: 'Age (days)'
+                }
+            },
+
+            y: {
+                title: {
+                    display: true,
+                    text: 'Weight (kg)'
+                }
+            }
+        },
+
+        onClick: (e) => {
+
+            const points = chart.getElementsAtEventForMode(
+                e,
+                'nearest',
+                { intersect: true },
+                true
+            );
+
+            if(points.length){
+
+                const firstPoint = points[0];
+
+                const x = parseFloat(chart.data.labels[firstPoint.index]);
+
+                const y = parseFloat(chart.data.datasets[0].data[firstPoint.index]);
+
+                // Derivative:
+                // f'(x) = -0.03x + 1.8
+
+                const derivative = (-0.03 * x + 1.8).toFixed(2);
+
+                let explanation = "";
+
+                if(derivative > 1){
+                    explanation =
+                    "The goat is growing very rapidly at this age. Feed conversion is highly efficient.";
+                }
+                else if(derivative > 0.3){
+                    explanation =
+                    "The goat is still gaining weight steadily, but growth is slowing.";
+                }
+                else if(derivative > 0){
+                    explanation =
+                    "Growth is becoming slow. The animal may be approaching mature weight.";
+                }
+                else{
+                    explanation =
+                    "The growth rate is negative. This may indicate weight loss, stress, or health issues.";
+                }
+
+                document.getElementById('resultBox').innerHTML = `
+                    <h3>Derivative Analysis</h3>
+
+                    <p><strong>Selected Age:</strong> ${x} days</p>
+
+                    <p><strong>Estimated Weight:</strong> ${y} kg</p>
+
+                    <p>
+                        <strong>Derivative f'(x):</strong>
+                        <span class="highlight">${derivative} kg/day</span>
+                    </p>
+
+                    <p>
+                        <strong>Layman Explanation:</strong><br>
+                        ${explanation}
+                    </p>
+                `;
+            }
+        }
+    }
+});
+
+</script>
+
+</body>
+</html>
